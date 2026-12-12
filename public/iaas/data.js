@@ -44,7 +44,7 @@ window.IAAI_ROADMAP = {
         { id: 'P0-1', name: 'PostgreSQL 16+ Multi-Tenant Schema, RLS & Append-Only Audit/Usage Triggers', repo: 'brain', status: 'done' },
         { id: 'P0-2', name: 'Canonical Shared Contracts (OpenAPI 3.1, JSON Schemas, Go & TS DTOs)', repo: 'brain', status: 'done' },
         { id: 'P0-3', name: 'Fail-Closed Go ACL Policy Engine (ComputeEffectiveScope & Order-Independent Allows)', repo: 'brain', status: 'done' },
-        { id: 'P0-4', name: 'Live Go Brain Engine HTTP Server, Auth Cookies, Dual ACL & Sandbox Endpoints', repo: 'brain', status: 'in_progress' },
+        { id: 'P0-4', name: 'Live Go Brain Engine HTTP Server, Auth Cookies, Dual ACL & Sandbox Endpoints', repo: 'brain', status: 'done' },
         { id: 'P0-5', name: 'ArgoCD-Style Fail-Closed Login Gate (SaaS / Self-Hosted / Desktop CLI)', repo: 'ui', status: 'done' },
         { id: 'P0-6', name: 'GUI-First Workspace Shell, Side/Bottom Split, Terminal Pane & Dark/Light Mode', repo: 'ui', status: 'done' },
         { id: 'P0-7', name: 'Typed Brain API & WebSocket Client (brain-client.ts)', repo: 'ui', status: 'done' },

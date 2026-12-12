@@ -1,3 +1,8 @@
 name = "hamzamirza-dashboards"
-pages_build_output_dir = "."
+main = "src/worker.js"
 compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
