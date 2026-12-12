@@ -138,62 +138,100 @@ function renderLoginHtml(errorMsg = '') {
 </html>`;
 }
 
-export async function onRequest(context) {
-  const { request, env, next } = context;
-  const url = new URL(request.url);
-  const secret = (env.DASHBOARD_AUTH_TOKEN || '').trim();
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const secret = (env.DASHBOARD_AUTH_TOKEN || '').trim();
 
-  // Fail closed if DASHBOARD_AUTH_TOKEN is not configured in Cloudflare Pages
-  if (!secret) {
-    return new Response(
-      '503 Service Unavailable — DASHBOARD_AUTH_TOKEN secret is not configured in Cloudflare Pages.',
-      {
-        status: 503,
+    if (!secret) {
+      return new Response(
+        '503 Service Unavailable — DASHBOARD_AUTH_TOKEN secret is not configured in Cloudflare Workers.',
+        {
+          status: 503,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex, nofollow',
+          },
+        },
+      );
+    }
+
+    const isHttps = url.protocol === 'https:';
+    const secureFlag = isHttps ? '; Secure' : '';
+
+    if (url.pathname === '/api/logout' && request.method === 'POST') {
+      return new Response(null, {
+        status: 303,
         headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
+          Location: '/',
+          'Set-Cookie': `${COOKIE_NAME}=; HttpOnly${secureFlag}; SameSite=Strict; Path=/; Max-Age=0`,
           'Cache-Control': 'no-store',
           'X-Robots-Tag': 'noindex, nofollow',
         },
-      },
-    );
-  }
-
-  const isHttps = url.protocol === 'https:';
-  const secureFlag = isHttps ? '; Secure' : '';
-
-  if (url.pathname === '/api/logout' && request.method === 'POST') {
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: '/',
-        'Set-Cookie': `${COOKIE_NAME}=; HttpOnly${secureFlag}; SameSite=Strict; Path=/; Max-Age=0`,
-        'Cache-Control': 'no-store',
-        'X-Robots-Tag': 'noindex, nofollow',
-      },
-    });
-  }
-
-  if (url.pathname === '/api/login' && request.method === 'POST') {
-    let submitted = '';
-    const ct = request.headers.get('Content-Type') || '';
-    if (ct.includes('application/json')) {
-      try {
-        const body = await request.json();
-        submitted = typeof body?.token === 'string' ? body.token.trim() : '';
-      } catch {
-        submitted = '';
-      }
-    } else {
-      try {
-        const form = await request.formData();
-        submitted = String(form.get('token') || '').trim();
-      } catch {
-        submitted = '';
-      }
+      });
     }
 
-    if (!submitted || !timingSafeEqualStr(submitted, secret)) {
-      return new Response(renderLoginHtml('Invalid access token. Access denied.'), {
+    if (url.pathname === '/api/login' && request.method === 'POST') {
+      let submitted = '';
+      const ct = request.headers.get('Content-Type') || '';
+      if (ct.includes('application/json')) {
+        try {
+          const body = await request.json();
+          submitted = typeof body?.token === 'string' ? body.token.trim() : '';
+        } catch {
+          submitted = '';
+        }
+      } else {
+        try {
+          const form = await request.formData();
+          submitted = String(form.get('token') || '').trim();
+        } catch {
+          submitted = '';
+        }
+      }
+
+      if (!submitted || !timingSafeEqualStr(submitted, secret)) {
+        return new Response(renderLoginHtml('Invalid access token. Access denied.'), {
+          status: 401,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex, nofollow',
+          },
+        });
+      }
+
+      const exp = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE_SEC;
+      const sig = await computeSessionMac(secret, `v1:${exp}`);
+      const cookieVal = `${exp}.${sig}`;
+      const redirectTo = url.searchParams.get('next') || '';
+      let safeRedirect = '/iaas/';
+      if (redirectTo.startsWith('/') && !redirectTo.startsWith('//') && !redirectTo.includes('\\')) {
+        try {
+          const parsed = new URL(redirectTo, url.origin);
+          if (parsed.origin === url.origin) {
+            safeRedirect = parsed.pathname + parsed.search;
+          }
+        } catch {
+          safeRedirect = '/iaas/';
+        }
+      }
+
+      return new Response(null, {
+        status: 303,
+        headers: {
+          Location: safeRedirect,
+          'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(cookieVal)}; HttpOnly${secureFlag}; SameSite=Strict; Path=/; Max-Age=${SESSION_MAX_AGE_SEC}`,
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
+    }
+
+    const authed = await isAuthorizedRequest(request, secret);
+    if (!authed) {
+      return new Response(renderLoginHtml(), {
         status: 401,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
@@ -203,52 +241,14 @@ export async function onRequest(context) {
       });
     }
 
-    const exp = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE_SEC;
-    const sig = await computeSessionMac(secret, `v1:${exp}`);
-    const cookieVal = `${exp}.${sig}`;
-    const redirectTo = url.searchParams.get('next') || '';
-    let safeRedirect = '/iaas/';
-    if (redirectTo.startsWith('/') && !redirectTo.startsWith('//') && !redirectTo.includes('\\')) {
-      try {
-        const parsed = new URL(redirectTo, url.origin);
-        if (parsed.origin === url.origin) {
-          safeRedirect = parsed.pathname + parsed.search;
-        }
-      } catch {
-        safeRedirect = '/iaas/';
-      }
-    }
-
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: safeRedirect,
-        'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(cookieVal)}; HttpOnly${secureFlag}; SameSite=Strict; Path=/; Max-Age=${SESSION_MAX_AGE_SEC}`,
-        'Cache-Control': 'no-store',
-        'X-Robots-Tag': 'noindex, nofollow',
-      },
+    const assetResponse = await env.ASSETS.fetch(request);
+    const headers = new Headers(assetResponse.headers);
+    headers.set('Cache-Control', 'private, no-store');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers,
     });
-  }
-
-  const authed = await isAuthorizedRequest(request, secret);
-  if (!authed) {
-    return new Response(renderLoginHtml(), {
-      status: 401,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'X-Robots-Tag': 'noindex, nofollow',
-      },
-    });
-  }
-
-  const response = await next();
-  const headers = new Headers(response.headers);
-  headers.set('Cache-Control', 'private, no-store');
-  headers.set('X-Robots-Tag', 'noindex, nofollow');
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
-}
+  },
+};
