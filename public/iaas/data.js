@@ -48,7 +48,7 @@ window.IAAI_ROADMAP = {
         { id: 'P0-5', name: 'ArgoCD-Style Fail-Closed Login Gate (SaaS / Self-Hosted / Desktop CLI)', repo: 'ui', status: 'done' },
         { id: 'P0-6', name: 'GUI-First Workspace Shell, Side/Bottom Split, Terminal Pane & Dark/Light Mode', repo: 'ui', status: 'done' },
         { id: 'P0-7', name: 'Typed Brain API & WebSocket Client (brain-client.ts)', repo: 'ui', status: 'done' },
-        { id: 'P0-8', name: 'Live Brain <-> UI End-to-End Integration (Non-Demo Mode)', repo: 'ui', status: 'remaining' },
+        { id: 'P0-8', name: 'Live Brain <-> UI End-to-End Integration (Non-Demo Mode)', repo: 'ui', status: 'done' },
         { id: 'P0-9', name: 'Maintainer Repo Bootstrap & Brain <-> Maintainer mTLS/JWKS RPC Server', repo: 'maintainer', status: 'remaining' },
         { id: 'P0-10', name: 'CLI Repo Bootstrap & `iaai login <url>` OIDC PKCE / Device Flow', repo: 'cli', status: 'remaining' },
       ],
@@ -91,7 +91,7 @@ window.IAAI_ROADMAP = {
       id: 'phase-4',
       title: 'Phase 4 — Human-in-the-Loop Approvals & Rollback-Safe Execution',
       features: [
-        { id: 'P4-1', name: 'Approval State Machine (Approve / Postpone / Cancel + Rule-Tuning Feedback)', repo: 'brain', status: 'remaining' },
+        { id: 'P4-1', name: 'Approval State Machine (Approve / Postpone / Cancel + Rule-Tuning Feedback)', repo: 'brain', status: 'done' },
         { id: 'P4-2', name: 'Pre-Change S3/GCS State Snapshot & Native Rollback Plan Generator', repo: 'maintainer', status: 'remaining' },
         { id: 'P4-3', name: 'Actions & Approvals Dashboard UI with Blast-Radius Diff View', repo: 'ui', status: 'remaining' },
         { id: 'P4-4', name: '`iaai approvals list|approve|postpone|cancel` CLI Workflow', repo: 'cli', status: 'remaining' },
@@ -113,7 +113,7 @@ window.IAAI_ROADMAP = {
       features: [
         { id: 'P6-1', name: 'Support Ticket Workflow (Capacity, Quotas, Unavailability)', repo: 'brain', status: 'remaining' },
         { id: 'P6-2', name: 'Authorized Cloud Quota Mutation Execution via Maintainer', repo: 'maintainer', status: 'remaining' },
-        { id: 'P6-3', name: 'Idempotent UsageEvent Metering & Budget Guardrails (70/90/100%)', repo: 'brain', status: 'remaining' },
+        { id: 'P6-3', name: 'Idempotent UsageEvent Metering & Budget Guardrails (70/90/100%)', repo: 'brain', status: 'done' },
         { id: 'P6-4', name: 'Tickets & Usage/Billing Metering Dashboard UI', repo: 'ui', status: 'remaining' },
       ],
     },
