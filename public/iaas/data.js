@@ -1,7 +1,7 @@
 window.IAAI_ROADMAP = {
   projectName: 'Infrastructure-as-AI (IaAI)',
   tagline: 'Autonomous DevOps, SRE & Native Go IaC SaaS (Zero External IaC Tools)',
-  lastUpdated: '2026-12-12',
+  lastUpdated: '2026-12-17',
   repositories: [
     {
       id: 'ui',
@@ -50,7 +50,7 @@ window.IAAI_ROADMAP = {
         { id: 'P0-7', name: 'Typed Brain API & WebSocket Client (brain-client.ts)', repo: 'ui', status: 'done' },
         { id: 'P0-8', name: 'Live Brain <-> UI End-to-End Integration (Non-Demo Mode)', repo: 'ui', status: 'done' },
         { id: 'P0-9', name: 'Maintainer Repo Bootstrap & Brain <-> Maintainer mTLS/JWKS RPC Server', repo: 'maintainer', status: 'remaining' },
-        { id: 'P0-10', name: 'CLI Repo Bootstrap & `iaai login <url>` OIDC PKCE / Device Flow', repo: 'cli', status: 'remaining' },
+        { id: 'P0-10', name: 'CLI Repo Bootstrap & `iaai login <url>` OIDC PKCE / Device Flow', repo: 'cli', status: 'done' },
       ],
     },
     {
@@ -62,7 +62,7 @@ window.IAAI_ROADMAP = {
         { id: 'P1-3', name: 'GitHub, AWS, GCP & Slack OAuth / IAM Verification Connectors', repo: 'brain', status: 'remaining' },
         { id: 'P1-4', name: 'Declarative .iaai/config.yaml & .iaai/rules.md Boot Compiler', repo: 'brain', status: 'in_progress' },
         { id: 'P1-5', name: 'Strict IAM Mode Verifier (read_only / provision_and_maintenance / full)', repo: 'maintainer', status: 'remaining' },
-        { id: 'P1-6', name: '`iaai init`, `iaai boot` & `iaai sandbox start` CLI Commands', repo: 'cli', status: 'remaining' },
+        { id: 'P1-6', name: '`iaai init`, `iaai boot` & `iaai sandbox start` CLI Commands', repo: 'cli', status: 'done' },
       ],
     },
     {
@@ -84,7 +84,7 @@ window.IAAI_ROADMAP = {
         { id: 'P3-1', name: 'Traffic & Peak-Hours Profiler (Low-Peak Maintenance Window Detection)', repo: 'brain', status: 'remaining' },
         { id: 'P3-2', name: 'Upgrade, Over/Under-Provisioning & Cost Anomaly Detector', repo: 'brain', status: 'remaining' },
         { id: 'P3-3', name: 'Slack / PubSub Rich Alert Dispatcher & .ics / Google Calendar Invites', repo: 'brain', status: 'remaining' },
-        { id: 'P3-4', name: 'Alerts, Traffic Heatmap & Maintenance Calendar UI', repo: 'ui', status: 'remaining' },
+        { id: 'P3-4', name: 'Alerts, Traffic Heatmap & Maintenance Calendar UI', repo: 'ui', status: 'done' },
       ],
     },
     {
@@ -93,8 +93,8 @@ window.IAAI_ROADMAP = {
       features: [
         { id: 'P4-1', name: 'Approval State Machine (Approve / Postpone / Cancel + Rule-Tuning Feedback)', repo: 'brain', status: 'done' },
         { id: 'P4-2', name: 'Pre-Change S3/GCS State Snapshot & Native Rollback Plan Generator', repo: 'maintainer', status: 'remaining' },
-        { id: 'P4-3', name: 'Actions & Approvals Dashboard UI with Blast-Radius Diff View', repo: 'ui', status: 'remaining' },
-        { id: 'P4-4', name: '`iaai approvals list|approve|postpone|cancel` CLI Workflow', repo: 'cli', status: 'remaining' },
+        { id: 'P4-3', name: 'Actions & Approvals Dashboard UI with Blast-Radius Diff View', repo: 'ui', status: 'done' },
+        { id: 'P4-4', name: '`iaai approvals list|approve|postpone|cancel` CLI Workflow', repo: 'cli', status: 'done' },
       ],
     },
     {
@@ -114,7 +114,7 @@ window.IAAI_ROADMAP = {
         { id: 'P6-1', name: 'Support Ticket Workflow (Capacity, Quotas, Unavailability)', repo: 'brain', status: 'remaining' },
         { id: 'P6-2', name: 'Authorized Cloud Quota Mutation Execution via Maintainer', repo: 'maintainer', status: 'remaining' },
         { id: 'P6-3', name: 'Idempotent UsageEvent Metering & Budget Guardrails (70/90/100%)', repo: 'brain', status: 'done' },
-        { id: 'P6-4', name: 'Tickets & Usage/Billing Metering Dashboard UI', repo: 'ui', status: 'remaining' },
+        { id: 'P6-4', name: 'Tickets & Usage/Billing Metering Dashboard UI', repo: 'ui', status: 'in_progress' },
       ],
     },
     {
@@ -124,7 +124,7 @@ window.IAAI_ROADMAP = {
         { id: 'P7-1', name: 'Dual ACL Manager UI (Built-In IaAI ACLs vs External IdP / Cloud SSO)', repo: 'ui', status: 'done' },
         { id: 'P7-2', name: 'Production OIDC / SAML Enterprise IdP & Cloud SSO Adapters', repo: 'brain', status: 'remaining' },
         { id: 'P7-3', name: 'SCIM 2.0 Directory Sync & Instant Session/WebSocket Revocation (4001)', repo: 'brain', status: 'remaining' },
-        { id: 'P7-4', name: '`iaai acl whoami|policy|mode|audit` CLI Commands', repo: 'cli', status: 'remaining' },
+        { id: 'P7-4', name: '`iaai acl whoami|policy|mode|audit` CLI Commands', repo: 'cli', status: 'done' },
       ],
     },
     {
