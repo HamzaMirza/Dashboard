@@ -18,15 +18,19 @@
       color-scheme: dark;
       --bg: #0b0f17; --surface: #111827; --surface-muted: #161f31;
       --fg: #f3f4f6; --fg-muted: #9ca3af; --border: #263147;
-      --primary: #2563eb; --primary-fg: #ffffff;
-      --success: #22c55e; --warning: #f59e0b; --muted-badge: #64748b;
+      --primary: #2563eb; --primary-text: #60a5fa; --primary-fg: #ffffff;
+      --success: #22c55e; --warning: #f59e0b; --muted-badge: #94a3b8;
+      --repo-ui-text: #60a5fa; --repo-brain-text: #a78bfa;
+      --repo-cli-text: #34d399; --repo-maintainer-text: #fbbf24;
     }
     :root[data-theme="light"] {
       color-scheme: light;
       --bg: #f1f5f9; --surface: #ffffff; --surface-muted: #f8fafc;
       --fg: #0f172a; --fg-muted: #475569; --border: #cbd5e1;
-      --primary: #1d4ed8; --primary-fg: #ffffff;
+      --primary: #1d4ed8; --primary-text: #1d4ed8; --primary-fg: #ffffff;
       --success: #15803d; --warning: #b45309; --muted-badge: #475569;
+      --repo-ui-text: #1d4ed8; --repo-brain-text: #6d28d9;
+      --repo-cli-text: #047857; --repo-maintainer-text: #b45309;
     }
     * { box-sizing: border-box; }
     body {
@@ -71,7 +75,7 @@
     .repo-name { font-weight: 700; font-size: 15px; }
     .repo-pct { font-family: ui-monospace, monospace; font-weight: 800; font-size: 18px; }
     .repo-meta { font-size: 11px; color: var(--fg-muted); margin-top: 4px; }
-    .repo-link { font-size: 11px; color: var(--primary); text-decoration: none; font-family: ui-monospace, monospace; }
+    .repo-link { font-size: 11px; color: var(--primary-text); text-decoration: none; font-family: ui-monospace, monospace; }
     .repo-link:hover { text-decoration: underline; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
     .pill {
@@ -124,7 +128,8 @@
       </div>
       <div class="actions">
         <a class="btn" href="/">← All Projects</a>
-        <button id="theme-btn" class="btn" type="button" aria-label="Light mode">☀ Light</button>
+        <a class="btn" href="./mindmap.html">🧠 Mind Map</a>
+        <button id="theme-btn" class="btn" type="button" aria-label="Toggle color theme">☀ Light</button>
         <form method="POST" action="/api/logout" style="margin:0;">
           <button class="btn" type="submit">Sign Out</button>
         </form>
@@ -154,10 +159,14 @@
   <script>
     (function () {
       const data = window.IAAI_ROADMAP;
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '#');
+      const repoTextCol = (id) => (id === 'ui' || id === 'brain' || id === 'cli' || id === 'maintainer' ? `var(--repo-${id}-text)` : 'var(--primary-text)');
       const allFeatures = data.phases.flatMap((p) => p.features.map((f) => ({ ...f, phaseId: p.id, phaseTitle: p.title })));
       const total = allFeatures.length;
       const done = allFeatures.filter((f) => f.status === 'done').length;
       const inProg = allFeatures.filter((f) => f.status === 'in_progress').length;
+      const queued = total - done - inProg;
       const remaining = total - done;
       const overallPct = Math.round(((done + inProg * 0.5) / total) * 100);
 
@@ -166,15 +175,15 @@
       document.getElementById('updated-at').textContent = 'Last updated: ' + data.lastUpdated;
 
       document.getElementById('kpi-grid').innerHTML = [
-        { label: 'Overall Progress', val: overallPct + '%', sub: done + ' done · ' + inProg + ' in progress', bar: overallPct, color: 'var(--primary)' },
+        { label: 'Overall Progress', val: overallPct + '%', sub: done + ' done · ' + inProg + ' active', bar: overallPct, color: 'var(--primary)' },
         { label: 'Total Features', val: total, sub: 'Across Phases 0–8 & 4 repos' },
         { label: 'Completed Features', val: done, sub: Math.round((done / total) * 100) + '% fully shipped on main', color: 'var(--success)' },
-        { label: 'Remaining Features', val: remaining, sub: inProg + ' active · ' + (remaining - inProg) + ' queued', color: 'var(--warning)' },
+        { label: 'Remaining Features', val: remaining, sub: inProg + ' active · ' + queued + ' queued', color: 'var(--warning)' },
       ].map((k) => `
         <div class="card">
-          <div class="kpi-label">${k.label}</div>
-          <div class="kpi-val" style="${k.color ? 'color:' + k.color : ''}">${k.val}</div>
-          <div class="kpi-sub">${k.sub}</div>
+          <div class="kpi-label">${esc(k.label)}</div>
+          <div class="kpi-val" style="${k.color ? 'color:' + k.color : ''}">${esc(k.val)}</div>
+          <div class="kpi-sub">${esc(k.sub)}</div>
           ${k.bar !== undefined ? `<div class="bar-track"><div class="bar-fill" style="width:${k.bar}%;background:${k.color};"></div></div>` : ''}
         </div>
       `).join('');
@@ -184,16 +193,17 @@
         const rDone = rf.filter((f) => f.status === 'done').length;
         const rProg = rf.filter((f) => f.status === 'in_progress').length;
         const rPct = rf.length ? Math.round(((rDone + rProg * 0.5) / rf.length) * 100) : 0;
+        const rTxt = repoTextCol(r.id);
         return `
           <div class="card">
             <div class="repo-head">
-              <span class="repo-name">${r.name}</span>
-              <span class="repo-pct" style="color:${r.color}">${rPct}%</span>
+              <span class="repo-name">${esc(r.name)}</span>
+              <span class="repo-pct" style="color:${rTxt}">${rPct}%</span>
             </div>
-            <div class="repo-meta">${rDone}/${rf.length} done${rProg ? ' · ' + rProg + ' in progress' : ''} · ${rf.length - rDone} remaining</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${rPct}%;background:${r.color};"></div></div>
-            <div class="repo-meta" style="margin-top:10px;">${r.stack}</div>
-            <div style="margin-top:6px;"><a class="repo-link" href="${r.url}" target="_blank" rel="noreferrer">${r.repo} ↗</a></div>
+            <div class="repo-meta">${rDone}/${rf.length} done${rProg ? ' · ' + rProg + ' active' : ''} · ${rf.length - rDone} remaining</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${rPct}%;background:${esc(r.color)};"></div></div>
+            <div class="repo-meta" style="margin-top:10px;">${esc(r.stack)}</div>
+            <div style="margin-top:6px;"><a class="repo-link" href="${esc(safeUrl(r.url))}" target="_blank" rel="noreferrer">${esc(r.repo)} ↗</a></div>
           </div>
         `;
       }).join('');
@@ -203,16 +213,16 @@
       let query = '';
 
       const repoMap = Object.fromEntries(data.repositories.map((r) => [r.id, r]));
-      const statusLabel = { done: 'Done', in_progress: 'In Progress', remaining: 'Remaining' };
+      const statusLabel = { done: 'Done', in_progress: 'In Progress', remaining: 'Queued' };
 
       function renderFilters() {
         const repoBtns = [['all', 'All Repos'], ...data.repositories.map((r) => [r.id, r.name])];
         document.getElementById('repo-filters').innerHTML = repoBtns
-          .map(([id, label]) => `<button type="button" class="pill ${activeRepo === id ? 'active' : ''}" data-repo="${id}">${label}</button>`)
+          .map(([id, label]) => `<button type="button" class="pill ${activeRepo === id ? 'active' : ''}" data-repo="${esc(id)}">${esc(label)}</button>`)
           .join('');
-        const statusBtns = [['all', 'All Statuses'], ['done', 'Done'], ['in_progress', 'In Progress'], ['remaining', 'Remaining']];
+        const statusBtns = [['all', 'All Statuses'], ['done', 'Done'], ['in_progress', 'In Progress'], ['remaining', 'Queued']];
         document.getElementById('status-filters').innerHTML = statusBtns
-          .map(([id, label]) => `<button type="button" class="pill ${activeStatus === id ? 'active' : ''}" data-status="${id}">${label}</button>`)
+          .map(([id, label]) => `<button type="button" class="pill ${activeStatus === id ? 'active' : ''}" data-status="${esc(id)}">${esc(label)}</button>`)
           .join('');
 
         document.querySelectorAll('[data-repo]').forEach((b) => b.addEventListener('click', () => { activeRepo = b.dataset.repo; renderFilters(); renderPhases(); }));
@@ -230,23 +240,24 @@
           });
           if (!items.length) return '';
           const pDone = p.features.filter((f) => f.status === 'done').length;
-          const pPct = Math.round((pDone / p.features.length) * 100);
+          const pProg = p.features.filter((f) => f.status === 'in_progress').length;
+          const pPct = p.features.length ? Math.round(((pDone + pProg * 0.5) / p.features.length) * 100) : 0;
           return `
             <div class="phase-card">
               <div class="phase-head">
-                <span class="phase-title">${p.title}</span>
-                <span class="phase-stats">${pDone}/${p.features.length} done (${pPct}%)</span>
+                <span class="phase-title">${esc(p.title)}</span>
+                <span class="phase-stats">${pDone}/${p.features.length} done${pProg ? ' · ' + pProg + ' active' : ''} (${pPct}%)</span>
               </div>
               <ul class="feat-list">
                 ${items.map((f) => `
                   <li class="feat-item">
                     <div class="feat-left">
-                      <span class="feat-id">${f.id}</span>
-                      <span>${f.name}</span>
+                      <span class="feat-id">${esc(f.id)}</span>
+                      <span>${esc(f.name)}</span>
                     </div>
                     <div class="badges">
-                      <span class="tag" style="color:${repoMap[f.repo].color};border-color:${repoMap[f.repo].color};">${repoMap[f.repo].name}</span>
-                      <span class="tag status-${f.status}">${statusLabel[f.status]}</span>
+                      <span class="tag" style="color:${repoTextCol(f.repo)};border-color:${esc(repoMap[f.repo].color)};">${esc(repoMap[f.repo].name)}</span>
+                      <span class="tag status-${esc(f.status)}">${esc(statusLabel[f.status] || f.status)}</span>
                     </div>
                   </li>
                 `).join('')}

@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Infrastructure-as-AI (IaAI) — Complete Mind Map</title>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('hm_dash_theme');
+        var t = s === 'light' || s === 'dark' ? s : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root, :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-muted: #161f31;
+      --fg: #f3f4f6;
+      --fg-muted: #9ca3af;
+      --border: #263147;
+      --primary: #2563eb;
+      --primary-text: #60a5fa;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --success-fg: #0b0f17;
+      --warning: #f59e0b;
+      --warning-fg: #0b0f17;
+      --muted-badge: #94a3b8;
+      --grid-dot: rgba(148, 163, 184, 0.16);
+      --repo-ui-text: #60a5fa;
+      --repo-brain-text: #a78bfa;
+      --repo-cli-text: #34d399;
+      --repo-maintainer-text: #fbbf24;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --fg: #0f172a;
+      --fg-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-text: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #15803d;
+      --success-fg: #ffffff;
+      --warning: #b45309;
+      --warning-fg: #ffffff;
+      --muted-badge: #475569;
+      --grid-dot: rgba(15, 23, 42, 0.12);
+      --repo-ui-text: #1d4ed8;
+      --repo-brain-text: #6d28d9;
+      --repo-cli-text: #047857;
+      --repo-maintainer-text: #b45309;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    header {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--primary); color: var(--primary-fg);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+    }
+    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 15px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--fg-muted); margin-top: 2px; }
+    .pill-badge {
+      padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      font-family: ui-monospace, monospace; background: var(--primary); color: var(--primary-fg);
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .segmented {
+      display: inline-flex; align-items: center; padding: 3px; border-radius: 9px;
+      background: var(--bg); border: 1px solid var(--border); gap: 3px;
+    }
+    .seg-btn {
+      border: 0; background: transparent; color: var(--fg-muted);
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--primary); color: var(--primary-fg); }
+    .seg-btn:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, .ins-btn:focus-visible, .aside-link:focus-visible, .node-group:focus-visible {
+      outline: 2px solid var(--primary); outline-offset: 2px;
+    }
+    .zoom-group button:focus-visible {
+      outline: 2px solid var(--primary); outline-offset: -2px;
+    }
+    select, input[type="search"] {
+      background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 9px; font-size: 12px;
+    }
+    input[type="search"] { width: 145px; }
+    .btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-muted); color: var(--fg); font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; font-family: ui-monospace, monospace;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-frontier { border-color: var(--warning); color: var(--warning); }
+    .zoom-group {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      background: var(--surface-muted);
+    }
+    .zoom-group button {
+      border: 0; border-right: 1px solid var(--border); background: transparent; color: var(--fg);
+      padding: 5px 9px; font-size: 12px; font-family: ui-monospace, monospace; cursor: pointer;
+    }
+    .zoom-group button:last-child { border-right: 0; }
+    .zoom-group button:hover { background: var(--bg); }
+    .workspace { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+    main {
+      flex: 1; position: relative; overflow: hidden;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    svg#map-svg { width: 100%; height: 100%; display: block; user-select: none; touch-action: none; cursor: grab; }
+    svg#map-svg.grabbing { cursor: grabbing; }
+    .node-group { cursor: pointer; transition: opacity 150ms ease; }
+    .node-group:hover .node-card { filter: brightness(1.08); }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      70% { transform: scale(1.14); opacity: 0; }
+      100% { transform: scale(1.14); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box; transform-origin: center;
+      animation: pulseRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .legend {
+      position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 24px);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 5px; }
+    aside {
+      width: 350px; flex-shrink: 0; background: var(--surface); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .aside-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .aside-kicker {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-muted);
+    }
+    .aside-link {
+      background: transparent; border: 0; color: var(--primary-text); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .aside-link:hover { text-decoration: underline; }
+    .aside-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .ins-card {
+      background: var(--surface-muted); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+    .ins-card.frontier { border-color: var(--warning); }
+    .ins-btn {
+      width: 100%; text-align: left; background: var(--surface-muted); color: var(--fg);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer;
+      display: block; font-family: inherit;
+    }
+    .ins-btn:hover { border-color: var(--primary); }
+    .bar-track {
+      width: 100%; height: 6px; border-radius: 999px; background: var(--bg);
+      border: 1px solid var(--border); overflow: hidden; margin: 6px 0;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mono { font-family: ui-monospace, monospace; }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      font-family: ui-monospace, monospace; border: 1px solid var(--border);
+    }
+    .kv { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+    .kv:last-child { border-bottom: 0; }
+    .kv span:first-child { color: var(--fg-muted); }
+    @media (max-width: 960px) {
+      body { height: auto; min-height: 100%; overflow: auto; }
+      .workspace { flex-direction: column; overflow: visible; }
+      main { flex: none; height: 62vh; min-height: 360px; }
+      aside { width: 100%; border-left: 0; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body data-dashboard-nav="true">
+  <header>
+    <div class="brand">
+      <div class="logo">IaAI</div>
+      <div>
+        <div class="title-row">
+          <h1 id="map-title">Infrastructure-as-AI — Complete Mind Map</h1>
+          <span id="overall-badge" class="pill-badge">Loading...</span>
+        </div>
+        <div id="map-sub" class="sub"></div>
+      </div>
+    </div>
+
+    <div class="segmented" role="group" aria-label="Mind map view mode">
+      <button id="view-mindmap" type="button" class="seg-btn active" aria-pressed="true">Mind Map (Phases 0–8)</button>
+      <button id="view-arch" type="button" class="seg-btn" aria-pressed="false">4-Repo System Map</button>
+    </div>
+
+    <div class="controls">
+      <select id="repo-filter" aria-label="Filter by repository"></select>
+      <select id="status-filter" aria-label="Filter by status"></select>
+      <input id="search-box" type="search" placeholder="Search features..." aria-label="Search features" />
+      <div class="zoom-group" role="group" aria-label="Zoom controls">
+        <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="zoom-fit" type="button" aria-label="Fit map to view">Fit</button>
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      </div>
+      <button id="focus-frontier" type="button" class="btn btn-frontier">📍 Where We Are</button>
+      <a class="btn" href="./">← Roadmap</a>
+      <a class="btn" href="/">← All Projects</a>
+      <button id="theme-btn" type="button" class="btn" aria-label="Toggle color theme">☀ Light</button>
+      <form method="POST" action="/api/logout" style="margin:0;">
+        <button class="btn" type="submit">Sign Out</button>
+      </form>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main>
+      <svg id="map-svg" xmlns="http://www.w3.org/2000/svg" role="region" aria-label="Interactive Infrastructure-as-AI roadmap mind map">
+        <g id="viewport"></g>
+      </svg>
+      <div id="map-legend" class="legend"></div>
+    </main>
+
+    <aside aria-label="Feature and status inspector">
+      <div class="aside-head">
+        <span id="inspector-kicker" class="aside-kicker">Live Mission Status</span>
+        <button id="inspector-reset" type="button" class="aside-link" style="display:none;">← Overview</button>
+      </div>
+      <div id="inspector-body" class="aside-body"></div>
+    </aside>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.IAAI_ROADMAP;
+      if (!DATA || !Array.isArray(DATA.phases) || !Array.isArray(DATA.repositories)) {
+        document.getElementById('inspector-body').textContent = 'Failed to load roadmap data.';
+        return;
+      }
+
+      const REPO_MAP = Object.fromEntries(DATA.repositories.map((r) => [r.id, r]));
+      const PHASES = DATA.phases.map((p, idx) => ({
+        ...p,
+        short: p.short || ('Phase ' + idx),
+        side: p.side || (idx <= 4 ? 'left' : 'right'),
+        summary: p.summary || p.title,
+        features: Array.isArray(p.features) ? p.features : [],
+      }));
+      const ALL_FEATURES = PHASES.flatMap((p) =>
+        p.features.map((f) => ({ ...f, phaseId: p.id, phaseShort: p.short, phaseTitle: p.title })),
+      );
+
+      const TOTAL = ALL_FEATURES.length;
+      const DONE = ALL_FEATURES.filter((f) => f.status === 'done').length;
+      const IN_PROG = ALL_FEATURES.filter((f) => f.status === 'in_progress').length;
+      const QUEUED = TOTAL - DONE - IN_PROG;
+      const OVERALL_PCT = TOTAL ? Math.round(((DONE + IN_PROG * 0.5) / TOTAL) * 100) : 0;
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function safeUrl(u) {
+        return /^https?:\/\//i.test(String(u || '')) ? String(u) : '#';
+      }
+      function trunc(str, max) {
+        const s = String(str || '');
+        return s.length > max ? s.slice(0, max - 1) + '…' : s;
+      }
+      function statusCol(status) {
+        if (status === 'done') return 'var(--success)';
+        if (status === 'in_progress') return 'var(--warning)';
+        return 'var(--muted-badge)';
+      }
+      function statusLabel(status) {
+        if (status === 'done') return 'Done';
+        if (status === 'in_progress') return 'In Progress';
+        return 'Queued';
+      }
+      function repoTextCol(repoId) {
+        const safe = String(repoId || '').replace(/[^a-z0-9_-]/gi, '');
+        if (safe === 'ui' || safe === 'brain' || safe === 'cli' || safe === 'maintainer') {
+          return `var(--repo-${safe}-text)`;
+        }
+        return 'var(--primary-text)';
+      }
+      function phasePct(p) {
+        const d = p.features.filter((f) => f.status === 'done').length;
+        const ip = p.features.filter((f) => f.status === 'in_progress').length;
+        return p.features.length ? Math.round(((d + ip * 0.5) / p.features.length) * 100) : 0;
+      }
+      function repoStats(repoId) {
+        const rf = ALL_FEATURES.filter((f) => f.repo === repoId);
+        const rd = rf.filter((f) => f.status === 'done').length;
+        const rip = rf.filter((f) => f.status === 'in_progress').length;
+        const pct = rf.length ? Math.round(((rd + rip * 0.5) / rf.length) * 100) : 0;
+        return { total: rf.length, done: rd, inProg: rip, queued: rf.length - rd - rip, pct, features: rf };
+      }
+
+      // Populate header, filters, legend dynamically
+      document.getElementById('map-title').textContent = `${DATA.projectName} — Complete Mind Map`;
+      document.getElementById('overall-badge').textContent = `${OVERALL_PCT}% Overall · ${DONE}/${TOTAL} Shipped`;
+      document.getElementById('map-sub').textContent = `Updated ${DATA.lastUpdated} · Phases 0–8 · ${DATA.repositories.length} Repositories · Go-Native · Zero External IaC`;
+
+      const repoSelect = document.getElementById('repo-filter');
+      repoSelect.innerHTML =
+        `<option value="all">All ${DATA.repositories.length} Repos</option>` +
+        DATA.repositories
+          .map((r) => `<option value="${esc(r.id)}">${esc(r.name)} (${repoStats(r.id).pct}%)</option>`)
+          .join('');
+
+      const statusSelect = document.getElementById('status-filter');
+      statusSelect.innerHTML = `
+        <option value="all">All Statuses (${TOTAL})</option>
+        <option value="done">Done (${DONE})</option>
+        <option value="in_progress">In Progress (${IN_PROG})</option>
+        <option value="remaining">Queued (${QUEUED})</option>
+      `;
+
+      const fb = DATA.frontierBanner || {
+        badge: 'ACTIVE FRONTIER',
+        headline: `${DONE}/${TOTAL} features shipped (${OVERALL_PCT}%).`,
+        detail: `${IN_PROG} features active in progress, ${QUEUED} queued.`,
+        focusPhaseId: PHASES.find((p) => p.frontier)?.id || PHASES[0]?.id || '',
+        focusFeatureId: ALL_FEATURES.find((f) => f.frontier)?.id || ALL_FEATURES[0]?.id || '',
+      };
+
+      document.getElementById('map-legend').innerHTML = `
+        <span><span class="dot" style="background:var(--success);"></span>Done (${DONE})</span>
+        <span><span class="dot" style="background:var(--warning);"></span>In Progress (${IN_PROG})</span>
+        <span><span class="dot" style="background:var(--bg);border:1px solid var(--muted-badge);"></span>Queued (${QUEUED})</span>
+        <span style="color:var(--fg-muted);">· Drag to pan · Scroll to zoom · Click or press Enter on any node</span>
+      `;
+
+      // Interactive state
+      let currentView = 'mindmap';
+      let repoFilter = 'all';
+      let statusFilter = 'all';
+      let searchQuery = '';
+      let selectedItem = null;
+      const collapsedPhases = new Set();
+
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let isDragging = false;
+      let activePointerId = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let contentBounds = { x: -900, y: -500, w: 1800, h: 1000 };
+
+      const svg = document.getElementById('map-svg');
+      const viewport = document.getElementById('viewport');
+
+      function matchesFeature(f) {
+        if (repoFilter !== 'all' && f.repo !== repoFilter) return false;
+        if (statusFilter !== 'all' && f.status !== statusFilter) return false;
+        const q = searchQuery.trim().toLowerCase();
+        if (q) {
+          if (
+            !f.name.toLowerCase().includes(q) &&
+            !f.id.toLowerCase().includes(q) &&
+            !f.repo.toLowerCase().includes(q)
+          ) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function applyTransform() {
+        viewport.setAttribute('transform', `translate(${tx}, ${ty}) scale(${scale})`);
+      }
+
+      function fitToBounds(bounds = contentBounds, padding = 44) {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const sx = (rect.width - padding * 2) / bounds.w;
+        const sy = (rect.height - padding * 2) / bounds.h;
+        scale = Math.max(0.26, Math.min(1.12, Math.min(sx, sy)));
+        tx = rect.width / 2 - (bounds.x + bounds.w / 2) * scale;
+        ty = rect.height / 2 - (bounds.y + bounds.h / 2) * scale;
+        applyTransform();
+      }
+
+      function renderMindMap() {
+        const leftPhases = PHASES.filter((p) => p.side === 'left');
+        const rightPhases = PHASES.filter((p) => p.side === 'right');
+
+        const FEAT_H = 38;
+        const FEAT_GAP = 8;
+        const PHASE_GAP = 28;
+        const PHASE_W = 250;
+        const FEAT_W = 320;
+        const ROOT_W = 256;
+        const ROOT_H = 126;
+
+        function computeSide(phases) {
+          let cursorY = 0;
+          const items = phases.map((p) => {
+            const vis = collapsedPhases.has(p.id) ? [] : p.features;
+            const blockH = Math.max(66, vis.length * (FEAT_H + FEAT_GAP) - (vis.length ? FEAT_GAP : 0));
+            const phaseY = cursorY + blockH / 2;
+            const featYs = vis.map((_, i) => cursorY + i * (FEAT_H + FEAT_GAP) + FEAT_H / 2);
+            cursorY += blockH + PHASE_GAP;
+            return { phase: p, phaseY, featYs, vis };
+          });
+          const totalH = Math.max(220, cursorY - PHASE_GAP);
+          const offY = -totalH / 2;
+          items.forEach((it) => {
+            it.phaseY += offY;
+            it.featYs = it.featYs.map((y) => y + offY);
+          });
+          return { items, totalH };
+        }
+
+        const leftLayout = computeSide(leftPhases);
+        const rightLayout = computeSide(rightPhases);
+
+        const LEFT_PHASE_X = -315;
+        const LEFT_FEAT_X = -705;
+        const RIGHT_PHASE_X = 315;
+        const RIGHT_FEAT_X = 705;
+
+        let edges = '';
+        let nodes = '';
+        let frontierCoords = null;
+
+        function drawSide(layout, isLeft) {
+          const phaseX = isLeft ? LEFT_PHASE_X : RIGHT_PHASE_X;
+          const featX = isLeft ? LEFT_FEAT_X : RIGHT_FEAT_X;
+
+          layout.items.forEach(({ phase, phaseY, featYs, vis }) => {
+            const pPct = phasePct(phase);
+            const pDone = phase.features.filter((f) => f.status === 'done').length;
+            const pActive = phase.features.some((f) => f.status === 'in_progress');
+            const pAllDone = phase.features.length > 0 && pDone === phase.features.length;
+            const pCol = pAllDone
+              ? 'var(--success)'
+              : pActive || phase.frontier
+                ? 'var(--warning)'
+                : pDone > 0
+                  ? 'var(--primary-text)'
+                  : 'var(--muted-badge)';
+            const anyMatch = phase.features.some(matchesFeature);
+            const pOp = anyMatch ? 1 : 0.22;
+
+            const rOutX = isLeft ? -ROOT_W / 2 : ROOT_W / 2;
+            const pInX = isLeft ? phaseX + PHASE_W / 2 : phaseX - PHASE_W / 2;
+            const c1 = rOutX + (isLeft ? -72 : 72);
+            const c2 = pInX + (isLeft ? 72 : -72);
+            edges += `<path d="M ${rOutX} 0 C ${c1} 0, ${c2} ${phaseY}, ${pInX} ${phaseY}" fill="none" stroke="${pCol}" stroke-width="${pAllDone || pActive ? 2.5 : 1.7}" stroke-opacity="${pOp * 0.72}" />`;
+
+            vis.forEach((f, idx) => {
+              const fy = featYs[idx];
+              const fMatch = matchesFeature(f);
+              const fOp = fMatch ? 1 : 0.18;
+              const fCol = statusCol(f.status);
+              const rInfo = REPO_MAP[f.repo] || { name: f.repo, color: '#64748b' };
+              const rTxtCol = repoTextCol(f.repo);
+
+              const pOutX = isLeft ? phaseX - PHASE_W / 2 : phaseX + PHASE_W / 2;
+              const fInX = isLeft ? featX + FEAT_W / 2 : featX - FEAT_W / 2;
+              const fc1 = pOutX + (isLeft ? -48 : 48);
+              const fc2 = fInX + (isLeft ? 48 : -48);
+              edges += `<path d="M ${pOutX} ${phaseY} C ${fc1} ${phaseY}, ${fc2} ${fy}, ${fInX} ${fy}" fill="none" stroke="${fCol}" stroke-width="${f.status === 'remaining' ? 1.2 : 1.9}" stroke-opacity="${fOp * 0.65}" stroke-dasharray="${f.status === 'remaining' ? '4 4' : ''}" />`;
+
+              const isSel = selectedItem && selectedItem.type === 'feature' && selectedItem.data.id === f.id;
+              const rx = featX - FEAT_W / 2;
+              const ry = fy - FEAT_H / 2;
+              if (f.id === fb.focusFeatureId) {
+                frontierCoords = { x: featX, y: fy };
+              }
+
+              nodes += `
+                <g class="node-group" tabindex="0" role="button" aria-label="${esc(f.id + ': ' + f.name + ' (' + statusLabel(f.status) + ', ' + rInfo.name + ')')}" data-kind="feature" data-id="${esc(f.id)}" opacity="${fOp}">
+                  ${f.frontier ? `<rect x="${rx - 4}" y="${ry - 4}" width="${FEAT_W + 8}" height="${FEAT_H + 8}" rx="12" fill="none" stroke="var(--warning)" stroke-width="2" class="pulse-ring" />` : ''}
+                  <rect class="node-card" x="${rx}" y="${ry}" width="${FEAT_W}" height="${FEAT_H}" rx="9"
+                    fill="var(--surface)" stroke="${isSel ? 'var(--primary)' : f.recent ? 'var(--success)' : f.frontier ? 'var(--warning)' : 'var(--border)'}"
+                    stroke-width="${isSel || f.frontier || f.recent ? 2 : 1}" />
+                  <rect x="${rx}" y="${ry}" width="5" height="${FEAT_H}" rx="2.5" fill="${fCol}" />
+                  <text x="${rx + 13}" y="${ry + 15}" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace" fill="${fCol}">${esc(f.id)}</text>
+                  <text x="${rx + 56}" y="${ry + 15}" font-size="10" font-weight="700" font-family="ui-monospace, monospace" fill="${rTxtCol}">${esc(rInfo.name)}</text>
+                  ${f.recent ? `<rect x="${rx + FEAT_W - 68}" y="${ry + 5}" width="60" height="14" rx="7" fill="var(--success)" fill-opacity="0.18" /><text x="${rx + FEAT_W - 38}" y="${ry + 14.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--success)">NEW SHIP</text>` : ''}
+                  ${f.frontier && !f.recent ? `<rect x="${rx + FEAT_W - 62}" y="${ry + 5}" width="54" height="14" rx="7" fill="var(--warning)" fill-opacity="0.18" /><text x="${rx + FEAT_W - 35}" y="${ry + 14.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--warning)">ACTIVE</text>` : ''}
+                  ${f.nextUp && !f.recent && !f.frontier ? `<rect x="${rx + FEAT_W - 62}" y="${ry + 5}" width="54" height="14" rx="7" fill="var(--primary)" fill-opacity="0.18" /><text x="${rx + FEAT_W - 35}" y="${ry + 14.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--primary-text)">NEXT UP</text>` : ''}
+                  <text x="${rx + 13}" y="${ry + 30}" font-size="11.5" font-weight="500" fill="var(--fg)">${esc(trunc(f.name, 42))}</text>
+                </g>
+              `;
+            });
+
+            const px = phaseX - PHASE_W / 2;
+            const py = phaseY - 32;
+            const isPSel = selectedItem && selectedItem.type === 'phase' && selectedItem.data.id === phase.id;
+            const isCol = collapsedPhases.has(phase.id);
+            const cleanTitle = phase.title.replace(/^Phase \d+\s*[—-]\s*/i, '');
+
+            nodes += `
+              <g class="node-group" tabindex="0" role="button" aria-label="${esc(phase.title + ' (' + pPct + '% complete)')}" data-kind="phase" data-id="${esc(phase.id)}" opacity="${pOp}">
+                ${phase.frontier ? `<rect x="${px - 5}" y="${py - 5}" width="${PHASE_W + 10}" height="74" rx="15" fill="none" stroke="var(--warning)" stroke-width="2" class="pulse-ring" />` : ''}
+                <rect class="node-card" x="${px}" y="${py}" width="${PHASE_W}" height="64" rx="12"
+                  fill="var(--surface)" stroke="${isPSel ? 'var(--primary)' : pCol}" stroke-width="${isPSel || pAllDone || phase.frontier ? 2.2 : 1.4}" />
+                <text x="${px + 12}" y="${py + 19}" font-size="11" font-weight="800" font-family="ui-monospace, monospace" fill="${pCol}">${esc(phase.short.toUpperCase())}</text>
+                <text x="${px + PHASE_W - 12}" y="${py + 19}" text-anchor="end" font-size="11" font-weight="800" font-family="ui-monospace, monospace" fill="${pCol}">${pAllDone ? '✓ 100%' : pPct + '%'}</text>
+                <text x="${px + 12}" y="${py + 36}" font-size="12" font-weight="700" fill="var(--fg)">${esc(trunc(cleanTitle, 31))}</text>
+                <rect x="${px + 12}" y="${py + 46}" width="${PHASE_W - 68}" height="6" rx="3" fill="var(--bg)" stroke="var(--border)" stroke-width="0.6" />
+                <rect x="${px + 12}" y="${py + 46}" width="${Math.max(0, (PHASE_W - 68) * (pPct / 100))}" height="6" rx="3" fill="${pCol}" />
+                <text x="${px + PHASE_W - 12}" y="${py + 52}" text-anchor="end" font-size="10" font-family="ui-monospace, monospace" fill="var(--fg-muted)">${pDone}/${phase.features.length} ${isCol ? '▸' : '▾'}</text>
+              </g>
+            `;
+          });
+        }
+
+        drawSide(leftLayout, true);
+        drawSide(rightLayout, false);
+
+        const rootRx = -ROOT_W / 2;
+        const rootRy = -ROOT_H / 2;
+        nodes += `
+          <g class="node-group" tabindex="0" role="button" aria-label="${esc(DATA.projectName + ' overview (' + OVERALL_PCT + '% complete)')}" data-kind="root" data-id="root">
+            <rect x="${rootRx - 6}" y="${rootRy - 6}" width="${ROOT_W + 12}" height="${ROOT_H + 12}" rx="22" fill="none" stroke="var(--primary)" stroke-width="2" opacity="0.35" />
+            <rect class="node-card" x="${rootRx}" y="${rootRy}" width="${ROOT_W}" height="${ROOT_H}" rx="18" fill="var(--surface)" stroke="var(--primary)" stroke-width="2.6" />
+            <text x="0" y="${rootRy + 28}" text-anchor="middle" font-size="10.5" font-weight="800" font-family="ui-monospace, monospace" fill="var(--primary-text)">AUTONOMOUS DEVOPS &amp; NATIVE GO IAC</text>
+            <text x="0" y="${rootRy + 52}" text-anchor="middle" font-size="17" font-weight="800" fill="var(--fg)">${esc(DATA.projectName.split(' (')[0])}</text>
+            <text x="0" y="${rootRy + 72}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg-muted)">${DONE} Done · ${IN_PROG} Active · ${QUEUED} Queued</text>
+            <rect x="${rootRx + 24}" y="${rootRy + 86}" width="${ROOT_W - 48}" height="10" rx="5" fill="var(--bg)" stroke="var(--border)" stroke-width="1" />
+            <rect x="${rootRx + 24}" y="${rootRy + 86}" width="${(ROOT_W - 48) * (OVERALL_PCT / 100)}" height="10" rx="5" fill="var(--primary)" />
+            <text x="0" y="${rootRy + 114}" text-anchor="middle" font-size="11.5" font-weight="800" font-family="ui-monospace, monospace" fill="var(--primary-text)">${OVERALL_PCT}% OVERALL · ${esc(DATA.lastUpdated)}</text>
+          </g>
+          <g transform="translate(-145, -108)">
+            <rect x="0" y="0" width="290" height="30" rx="15" fill="var(--warning)" />
+            <text x="145" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="var(--warning-fg)">📍 YOU ARE HERE · ${esc(trunc(fb.badge, 24))}</text>
+          </g>
+        `;
+
+        viewport.innerHTML = `<g>${edges}</g><g>${nodes}</g>`;
+        const maxHalfH = Math.max(leftLayout.totalH, rightLayout.totalH) / 2 + 70;
+        contentBounds = {
+          x: LEFT_FEAT_X - FEAT_W / 2 - 40,
+          y: -maxHalfH,
+          w: (RIGHT_FEAT_X + FEAT_W / 2) - (LEFT_FEAT_X - FEAT_W / 2) + 80,
+          h: maxHalfH * 2,
+        };
+        bindClicks();
+        return frontierCoords;
+      }
+
+      function renderArchMap() {
+        const ui = REPO_MAP.ui || {};
+        const cli = REPO_MAP.cli || {};
+        const brain = REPO_MAP.brain || {};
+        const maint = REPO_MAP.maintainer || {};
+
+        const sUi = repoStats('ui');
+        const sCli = repoStats('cli');
+        const sBrain = repoStats('brain');
+        const sMaint = repoStats('maintainer');
+
+        const boxes = [
+          { id: 'ui', x: -530, y: -225, w: 285, h: 170, pct: sUi.pct, done: `${sUi.done}/${sUi.total} done · ${sUi.inProg} active`, title: ui.name || 'Web GUI', repo: ui.repo || '', pr: ui.latest || '', col: ui.color || '#3b82f6', txtCol: repoTextCol('ui'), bullets: ui.bullets || [] },
+          { id: 'cli', x: -530, y: 55, w: 285, h: 170, pct: sCli.pct, done: `${sCli.done}/${sCli.total} done · ${sCli.inProg} active`, title: cli.name || 'Desktop CLI', repo: cli.repo || '', pr: cli.latest || '', col: cli.color || '#10b981', txtCol: repoTextCol('cli'), bullets: cli.bullets || [] },
+          { id: 'brain', x: -145, y: -115, w: 305, h: 230, pct: sBrain.pct, done: `${sBrain.done}/${sBrain.total} done · ${sBrain.inProg} active`, title: brain.name || 'Brain Engine', repo: brain.repo || '', pr: brain.latest || '', col: brain.color || '#8b5cf6', txtCol: repoTextCol('brain'), bullets: brain.bullets || [] },
+          { id: 'maintainer', x: 260, y: -115, w: 305, h: 230, pct: sMaint.pct, done: `${sMaint.done}/${sMaint.total} done · ${sMaint.inProg} active`, title: maint.name || 'Cloud Maintainer', repo: maint.repo || '', pr: maint.latest || '', col: maint.color || '#f59e0b', txtCol: repoTextCol('maintainer'), recent: Boolean(maint.recent), bullets: maint.bullets || [] },
+          { id: 'cloud', x: 655, y: -165, w: 230, h: 135, pct: null, done: 'Direct Go SDKs', title: 'Target Cloud / K8s', repo: 'AWS · GCP · Kubernetes', pr: 'Zero 3rd-party IaC', col: 'var(--success)', txtCol: 'var(--success)', bullets: ['aws-sdk-go-v2', 'Google Cloud Go SDK', 'Kubernetes client-go'] },
+          { id: 'bucket', x: 655, y: 15, w: 230, h: 135, pct: null, done: 'S3 / GCS Shards', title: 'State & Snapshot Bucket', repo: 'SHA-256 Content-Addressed', pr: 'Pre-Change Snapshots', col: 'var(--warning)', txtCol: 'var(--warning)', bullets: ['Scope-filtered state shards', 'Pre-mutation rollback snapshots', 'Zero .tfstate files'] },
+        ];
+
+        const archEdges = [
+          { d: 'M -245 -140 C -195 -140, -195 -40, -145 -40', label: 'HTTPS + WS /api/events/ws', lx: -195, ly: -120, col: ui.color || '#3b82f6', txtCol: repoTextCol('ui') },
+          { d: 'M -245 140 C -195 140, -195 45, -145 45', label: 'OIDC PKCE + REST + WS', lx: -195, ly: 122, col: cli.color || '#10b981', txtCol: repoTextCol('cli') },
+          { d: 'M 160 0 L 260 0', label: 'Ed25519 JWKS RPC', lx: 210, ly: -14, col: 'var(--success)', txtCol: 'var(--success)', bold: true },
+          { d: 'M 565 -40 C 610 -40, 610 -98, 655 -98', label: 'Scoped Scan/Mutate', lx: 610, ly: -102, col: maint.color || '#f59e0b', txtCol: repoTextCol('maintainer') },
+          { d: 'M 565 40 C 610 40, 610 82, 655 82', label: 'Sharded State', lx: 610, ly: 96, col: 'var(--warning)', txtCol: 'var(--warning)' },
+        ];
+
+        let html = '<g>';
+        html += `
+          <rect x="-530" y="-320" width="1415" height="62" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+          <text x="-508" y="-295" font-size="11" font-weight="800" font-family="ui-monospace, monospace" fill="var(--primary-text)">3 HOSTING TOPOLOGIES &amp; 4-REPO ARCHITECTURE (${esc(DATA.lastUpdated)})</text>
+          <text x="-508" y="-274" font-size="12" fill="var(--fg-muted)">1) Managed Dedicated-URL SaaS (https://&lt;corp&gt;.iaai.app)  ·  2) BYOC Customer-VPC Maintainer  ·  3) Full Self-Hosted  ·  Portal: HamzaMirza/Dashboard</text>
+        `;
+
+        archEdges.forEach((e) => {
+          html += `<path d="${e.d}" fill="none" stroke="${esc(e.col)}" stroke-width="${e.bold ? 3 : 2}" stroke-opacity="0.85" />`;
+          html += `<text x="${e.lx}" y="${e.ly}" text-anchor="middle" font-size="10" font-weight="700" font-family="ui-monospace, monospace" fill="${esc(e.txtCol)}">${esc(e.label)}</text>`;
+        });
+
+        boxes.forEach((b) => {
+          const isRepo = Boolean(REPO_MAP[b.id]);
+          const shortRepo = b.repo.replace(/^HamzaMirza\//, '');
+          html += `
+            <g class="node-group" tabindex="0" role="button" aria-label="${esc(b.title + (b.pct !== null ? ' (' + b.pct + '% complete)' : ''))}" data-kind="${isRepo ? 'repo' : 'info'}" data-id="${esc(b.id)}">
+              ${b.recent ? `<rect x="${b.x - 5}" y="${b.y - 5}" width="${b.w + 10}" height="${b.h + 10}" rx="18" fill="none" stroke="var(--success)" stroke-width="2" class="pulse-ring" />` : ''}
+              <rect class="node-card" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="14" fill="var(--surface)" stroke="${esc(b.col)}" stroke-width="2" />
+              <text x="${b.x + 16}" y="${b.y + 24}" font-size="14" font-weight="800" fill="var(--fg)">${esc(b.title)}</text>
+              ${b.pct !== null ? `<text x="${b.x + b.w - 16}" y="${b.y + 24}" text-anchor="end" font-size="15" font-weight="800" font-family="ui-monospace, monospace" fill="${esc(b.txtCol)}">${b.pct}%</text>` : ''}
+              <text x="${b.x + 16}" y="${b.y + 42}" font-size="10.5" font-family="ui-monospace, monospace" fill="var(--fg-muted)">${esc(trunc(shortRepo + (b.pr ? ' · ' + b.pr : ''), 41))}</text>
+              ${b.pct !== null ? `
+                <rect x="${b.x + 16}" y="${b.y + 52}" width="${b.w - 32}" height="7" rx="3.5" fill="var(--bg)" stroke="var(--border)" stroke-width="0.8" />
+                <rect x="${b.x + 16}" y="${b.y + 52}" width="${(b.w - 32) * (b.pct / 100)}" height="7" rx="3.5" fill="${esc(b.col)}" />
+                <text x="${b.x + 16}" y="${b.y + 73}" font-size="10.5" font-weight="700" fill="${esc(b.txtCol)}">${esc(b.done)}</text>
+              ` : `<text x="${b.x + 16}" y="${b.y + 62}" font-size="10.5" font-weight="700" fill="${esc(b.txtCol)}">${esc(b.done)}</text>`}
+              ${b.bullets.slice(0, 4).map((bl, i) => `<text x="${b.x + 16}" y="${b.y + (b.pct !== null ? 94 : 84) + i * 19}" font-size="11.5" fill="var(--fg)">• ${esc(trunc(bl, 39))}</text>`).join('')}
+            </g>
+          `;
+        });
+
+        html += '</g>';
+        viewport.innerHTML = html;
+        contentBounds = { x: -560, y: -345, w: 1475, h: 615 };
+        bindClicks();
+      }
+
+      function renderInspector() {
+        const body = document.getElementById('inspector-body');
+        const kicker = document.getElementById('inspector-kicker');
+        const resetBtn = document.getElementById('inspector-reset');
+
+        if (!selectedItem || selectedItem.type === 'root') {
+          kicker.textContent = `Live Mission Status · ${DATA.lastUpdated}`;
+          resetBtn.style.display = 'none';
+
+          const repoHtml = DATA.repositories
+            .map((r) => {
+              const st = repoStats(r.id);
+              const rTxt = repoTextCol(r.id);
+              return `
+                <button type="button" class="ins-btn" data-jump-repo="${esc(r.id)}">
+                  <div class="row-between">
+                    <strong style="font-size:12px;">${esc(r.name)}</strong>
+                    <span class="mono" style="font-size:12px;font-weight:800;color:${rTxt};">${st.pct}%</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${st.pct}%;background:${esc(r.color)};"></div></div>
+                  <div class="row-between mono" style="font-size:11px;color:var(--fg-muted);">
+                    <span>${st.done}/${st.total} done${st.inProg ? ' · ' + st.inProg + ' active' : ''}</span>
+                    <span>${esc(r.latest || '')}</span>
+                  </div>
+                </button>
+              `;
+            })
+            .join('');
+
+          const phaseHtml = PHASES.map((p) => {
+            const pct = phasePct(p);
+            const col = pct === 100 ? 'var(--success)' : p.frontier ? 'var(--warning)' : 'var(--fg-muted)';
+            const shortTitle = p.title.replace(/^Phase \d+\s*[—-]\s*/i, '');
+            return `
+              <button type="button" class="ins-btn" data-jump-phase="${esc(p.id)}" style="padding:7px 10px;">
+                <div class="row-between" style="font-size:12px;">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.short)}: ${esc(shortTitle)}</span>
+                  <span class="mono" style="font-weight:800;color:${col};flex-shrink:0;">${pct === 100 ? '✓ 100%' : pct + '%'}</span>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+          body.innerHTML = `
+            <div class="ins-card frontier">
+              <div style="font-size:11px;font-weight:800;color:var(--warning);margin-bottom:6px;">📍 WHERE WE ARE RIGHT NOW</div>
+              <div style="font-size:12px;line-height:1.5;"><strong>${esc(fb.headline)}</strong></div>
+              <div style="font-size:12px;color:var(--fg-muted);line-height:1.5;margin-top:6px;">${esc(fb.detail)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="aside-kicker">4-Repo Completeness</div>
+              ${repoHtml}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="aside-kicker">Phases 0–8 Jump List</div>
+              ${phaseHtml}
+            </div>
+          `;
+
+          body.querySelectorAll('[data-jump-repo]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const id = b.dataset.jumpRepo;
+              selectedItem = { type: 'repo', data: id };
+              repoFilter = id;
+              repoSelect.value = id;
+              renderInspector();
+              render();
+            }),
+          );
+          body.querySelectorAll('[data-jump-phase]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const p = PHASES.find((x) => x.id === b.dataset.jumpPhase);
+              if (p) {
+                selectedItem = { type: 'phase', data: p };
+                renderInspector();
+                render();
+              }
+            }),
+          );
+          return;
+        }
+
+        resetBtn.style.display = 'inline';
+
+        if (selectedItem.type === 'feature') {
+          const f = selectedItem.data;
+          const r = REPO_MAP[f.repo] || { name: f.repo, repo: '', stack: '', color: '#64748b', latest: '', url: '#' };
+          const rTxt = repoTextCol(f.repo);
+          kicker.textContent = `Feature · ${f.id}`;
+          body.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="tag" style="color:${statusCol(f.status)};border-color:${statusCol(f.status)};">${esc(statusLabel(f.status))}</span>
+              <span class="tag" style="color:${rTxt};border-color:${esc(r.color)};">${esc(r.name)}</span>
+              ${f.recent ? `<span class="tag" style="background:var(--success);color:var(--success-fg);border-color:var(--success);">JUST SHIPPED</span>` : ''}
+              ${f.frontier ? `<span class="tag" style="background:var(--warning);color:var(--warning-fg);border-color:var(--warning);">ACTIVE FRONTIER</span>` : ''}
+              ${f.nextUp && !f.recent && !f.frontier ? `<span class="tag" style="background:var(--primary);color:var(--primary-fg);border-color:var(--primary);">NEXT UP</span>` : ''}
+            </div>
+            <div style="font-size:15px;font-weight:800;line-height:1.35;">${esc(f.name)}</div>
+            <div class="ins-card">
+              <div class="aside-kicker" style="margin-bottom:5px;">Status &amp; Implementation Notes</div>
+              <div style="font-size:12px;line-height:1.5;">${esc(f.note || 'Tracked in IaAI roadmap.')}</div>
+            </div>
+            <div class="ins-card">
+              <div class="kv"><span>Phase</span><strong>${esc(f.phaseShort)}</strong></div>
+              <div class="kv"><span>Repository</span><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noreferrer" class="mono" style="color:var(--primary-text);text-decoration:none;">${esc(r.repo)} ↗</a></div>
+              <div class="kv"><span>Latest PR</span><span class="mono">${esc(r.latest || '—')}</span></div>
+              <div class="kv"><span>Stack</span><span style="text-align:right;">${esc(r.stack)}</span></div>
+            </div>
+          `;
+        } else if (selectedItem.type === 'phase') {
+          const p = selectedItem.data;
+          const pct = phasePct(p);
+          const isCol = collapsedPhases.has(p.id);
+          kicker.textContent = `${p.short} · ${pct}%`;
+          body.innerHTML = `
+            <div style="font-size:15px;font-weight:800;line-height:1.35;">${esc(p.title)}</div>
+            <div style="font-size:12px;color:var(--fg-muted);line-height:1.5;">${esc(p.summary)}</div>
+            <button id="toggle-collapse" type="button" class="btn" style="justify-content:center;width:100%;">
+              ${isCol ? 'Expand Phase Features on Map' : 'Collapse Phase Features on Map'}
+            </button>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="aside-kicker">Features (${p.features.length})</div>
+              ${p.features
+                .map((f) => {
+                  const r = REPO_MAP[f.repo] || { name: f.repo, color: '#64748b' };
+                  return `
+                    <button type="button" class="ins-btn" data-pick-feat="${esc(f.id)}">
+                      <div class="row-between mono" style="font-size:11px;margin-bottom:3px;">
+                        <span style="font-weight:800;color:${statusCol(f.status)};">${esc(f.id)} · ${esc(statusLabel(f.status))}</span>
+                        <span style="color:${repoTextCol(f.repo)};">${esc(r.name)}</span>
+                      </div>
+                      <div style="font-size:12px;">${esc(f.name)}</div>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          `;
+          document.getElementById('toggle-collapse').addEventListener('click', () => {
+            if (collapsedPhases.has(p.id)) collapsedPhases.delete(p.id);
+            else collapsedPhases.add(p.id);
+            render();
+            renderInspector();
+          });
+          body.querySelectorAll('[data-pick-feat]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const feat = ALL_FEATURES.find((x) => x.id === b.dataset.pickFeat);
+              if (feat) {
+                selectedItem = { type: 'feature', data: feat };
+                renderInspector();
+                render();
+              }
+            }),
+          );
+        } else if (selectedItem.type === 'repo') {
+          const r = REPO_MAP[selectedItem.data];
+          if (!r) return;
+          const st = repoStats(r.id);
+          kicker.textContent = `Repository · ${r.name}`;
+          body.innerHTML = `
+            <div class="row-between">
+              <strong style="font-size:15px;">${esc(r.name)}</strong>
+              <span class="mono" style="font-size:16px;font-weight:800;color:${repoTextCol(r.id)};">${st.pct}%</span>
+            </div>
+            <div class="mono" style="font-size:11px;color:var(--fg-muted);">
+              <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noreferrer" style="color:var(--primary-text);text-decoration:none;">${esc(r.repo)} ↗</a>
+              ${r.latest ? ' · ' + esc(r.latest) : ''}
+            </div>
+            <div style="font-size:12px;color:var(--fg-muted);">${esc(r.stack)}</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="aside-kicker">Assigned Features (${st.total})</div>
+              ${st.features
+                .map(
+                  (f) => `
+                    <button type="button" class="ins-btn" data-pick-feat="${esc(f.id)}" style="padding:8px 10px;">
+                      <span class="mono" style="font-size:11px;font-weight:800;color:${statusCol(f.status)};margin-right:6px;">${esc(f.id)}</span>
+                      <span style="font-size:12px;">${esc(f.name)}</span>
+                    </button>
+                  `,
+                )
+                .join('')}
+            </div>
+          `;
+          body.querySelectorAll('[data-pick-feat]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const feat = ALL_FEATURES.find((x) => x.id === b.dataset.pickFeat);
+              if (feat) {
+                selectedItem = { type: 'feature', data: feat };
+                renderInspector();
+                render();
+              }
+            }),
+          );
+        }
+      }
+
+      function activateNode(el) {
+        const kind = el.getAttribute('data-kind');
+        const id = el.getAttribute('data-id');
+        if (kind === 'feature') {
+          const feat = ALL_FEATURES.find((f) => f.id === id);
+          if (feat) selectedItem = { type: 'feature', data: feat };
+        } else if (kind === 'phase') {
+          const phase = PHASES.find((p) => p.id === id);
+          if (phase) selectedItem = { type: 'phase', data: phase };
+        } else if (kind === 'repo') {
+          selectedItem = { type: 'repo', data: id };
+        } else {
+          selectedItem = null;
+        }
+        renderInspector();
+        if (currentView === 'mindmap') renderMindMap();
+      }
+
+      function bindClicks() {
+        viewport.querySelectorAll('.node-group').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            activateNode(el);
+          });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              activateNode(el);
+            }
+          });
+        });
+      }
+
+      function render(shouldFit = false) {
+        if (currentView === 'mindmap') renderMindMap();
+        else renderArchMap();
+        if (shouldFit) fitToBounds();
+      }
+
+      // Unified Mouse & Touch Pointer Pan + Wheel Zoom
+      svg.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.node-group')) return;
+        isDragging = true;
+        activePointerId = e.pointerId;
+        dragStartX = e.clientX - tx;
+        dragStartY = e.clientY - ty;
+        svg.classList.add('grabbing');
+        try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      svg.addEventListener('pointermove', (e) => {
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        tx = e.clientX - dragStartX;
+        ty = e.clientY - dragStartY;
+        applyTransform();
+      });
+      function endDrag(e) {
+        if (activePointerId !== null && e.pointerId === activePointerId) {
+          isDragging = false;
+          activePointerId = null;
+          svg.classList.remove('grabbing');
+        }
+      }
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+      svg.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          const rect = svg.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const factor = e.deltaY < 0 ? 1.12 : 0.89;
+          const next = Math.max(0.24, Math.min(2.4, scale * factor));
+          tx = mx - ((mx - tx) / scale) * next;
+          ty = my - ((my - ty) / scale) * next;
+          scale = next;
+          applyTransform();
+        },
+        { passive: false },
+      );
+
+      function syncViewButtons() {
+        const mm = document.getElementById('view-mindmap');
+        const ar = document.getElementById('view-arch');
+        mm.classList.toggle('active', currentView === 'mindmap');
+        mm.setAttribute('aria-pressed', String(currentView === 'mindmap'));
+        ar.classList.toggle('active', currentView === 'arch');
+        ar.setAttribute('aria-pressed', String(currentView === 'arch'));
+      }
+
+      document.getElementById('view-mindmap').addEventListener('click', () => {
+        currentView = 'mindmap';
+        syncViewButtons();
+        render(true);
+      });
+      document.getElementById('view-arch').addEventListener('click', () => {
+        currentView = 'arch';
+        syncViewButtons();
+        render(true);
+      });
+      document.getElementById('zoom-in').addEventListener('click', () => {
+        scale = Math.min(2.4, scale * 1.2);
+        applyTransform();
+      });
+      document.getElementById('zoom-out').addEventListener('click', () => {
+        scale = Math.max(0.24, scale * 0.82);
+        applyTransform();
+      });
+      document.getElementById('zoom-fit').addEventListener('click', () => fitToBounds());
+
+      document.getElementById('focus-frontier').addEventListener('click', () => {
+        currentView = 'mindmap';
+        syncViewButtons();
+        repoFilter = 'all';
+        statusFilter = 'all';
+        searchQuery = '';
+        repoSelect.value = 'all';
+        statusSelect.value = 'all';
+        document.getElementById('search-box').value = '';
+        collapsedPhases.clear();
+        const coords = renderMindMap();
+        const rect = svg.getBoundingClientRect();
+        scale = 0.82;
+        if (coords) {
+          tx = rect.width / 2 - coords.x * scale;
+          ty = rect.height / 2 - coords.y * scale;
+          applyTransform();
+        } else {
+          fitToBounds();
+        }
+        const fp = PHASES.find((p) => p.id === fb.focusPhaseId);
+        if (fp) {
+          selectedItem = { type: 'phase', data: fp };
+          renderInspector();
+        }
+      });
+
+      repoSelect.addEventListener('change', (e) => {
+        repoFilter = e.target.value;
+        render();
+      });
+      statusSelect.addEventListener('change', (e) => {
+        statusFilter = e.target.value;
+        render();
+      });
+      document.getElementById('search-box').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        render();
+      });
+      document.getElementById('inspector-reset').addEventListener('click', () => {
+        selectedItem = null;
+        repoFilter = 'all';
+        repoSelect.value = 'all';
+        renderInspector();
+        render();
+      });
+
+      const themeBtn = document.getElementById('theme-btn');
+      function syncThemeBtn() {
+        const isLight = document.documentElement.dataset.theme === 'light';
+        themeBtn.textContent = isLight ? '☾ Dark' : '☀ Light';
+        themeBtn.setAttribute('aria-pressed', String(isLight));
+      }
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('hm_dash_theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+      syncThemeBtn();
+
+      window.addEventListener('resize', () => fitToBounds());
+      renderInspector();
+      render(true);
+    })();
+  </script>
+</body>
+</html>

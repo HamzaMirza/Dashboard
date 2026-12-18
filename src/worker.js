@@ -72,9 +72,18 @@ async function isAuthorizedRequest(request, secret) {
   return timingSafeEqualStr(sig, expected);
 }
 
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function renderLoginHtml(errorMsg = '') {
   const errBlock = errorMsg
-    ? `<div class="err" role="alert">${errorMsg}</div>`
+    ? `<div class="err" role="alert">${escHtml(errorMsg)}</div>`
     : '';
   return `<!doctype html>
 <html lang="en">
@@ -145,7 +154,7 @@ export default {
 
     if (!secret) {
       return new Response(
-        '503 Service Unavailable — DASHBOARD_AUTH_TOKEN secret is not configured in Cloudflare Workers.',
+        '503 Service Unavailable — DASHBOARD_AUTH_TOKEN secret is not configured in Cloudflare Workers. Configure it under Settings -> Variables and Secrets (see README.md).',
         {
           status: 503,
           headers: {

@@ -18,13 +18,13 @@
       color-scheme: dark;
       --bg: #0b0f17; --surface: #111827; --surface-muted: #161f31;
       --fg: #f3f4f6; --fg-muted: #9ca3af; --border: #263147;
-      --primary: #2563eb; --primary-fg: #ffffff; --success: #22c55e;
+      --primary: #2563eb; --primary-text: #60a5fa; --primary-fg: #ffffff; --success: #22c55e;
     }
     :root[data-theme="light"] {
       color-scheme: light;
       --bg: #f1f5f9; --surface: #ffffff; --surface-muted: #f8fafc;
       --fg: #0f172a; --fg-muted: #475569; --border: #cbd5e1;
-      --primary: #1d4ed8; --primary-fg: #ffffff; --success: #15803d;
+      --primary: #1d4ed8; --primary-text: #1d4ed8; --primary-fg: #ffffff; --success: #15803d;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -45,11 +45,9 @@
     .card {
       display: block; text-decoration: none; color: inherit;
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
-      transition: border-color 150ms ease, transform 150ms ease;
     }
-    .card:hover { border-color: var(--primary); transform: translateY(-2px); }
     .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .badge { font-family: ui-monospace, monospace; font-size: 11px; color: var(--primary); border: 1px solid var(--primary); border-radius: 999px; padding: 2px 9px; }
+    .badge { font-family: ui-monospace, monospace; font-size: 11px; color: var(--primary-text); border: 1px solid var(--primary); border-radius: 999px; padding: 2px 9px; }
     .bar-track { width: 100%; height: 8px; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
   </style>
@@ -59,10 +57,10 @@
     <header>
       <div>
         <h1>HamzaMirza — Project Progress Dashboards</h1>
-        <div class="sub">Owner-only Cloudflare Pages portal for all active projects</div>
+        <div class="sub">Owner-only Cloudflare Workers portal for all active projects</div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button id="theme-btn" class="btn" type="button" aria-label="Light mode">☀ Light</button>
+        <button id="theme-btn" class="btn" type="button" aria-label="Toggle color theme">☀ Light</button>
         <form method="POST" action="/api/logout" style="margin:0;">
           <button class="btn" type="submit">Sign Out</button>
         </form>
@@ -74,20 +72,25 @@
   <script>
     (function () {
       const d = window.IAAI_ROADMAP;
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const all = d.phases.flatMap((p) => p.features);
       const done = all.filter((f) => f.status === 'done').length;
       const prog = all.filter((f) => f.status === 'in_progress').length;
       const pct = Math.round(((done + prog * 0.5) / all.length) * 100);
       document.getElementById('projects-grid').innerHTML = `
-        <a class="card" href="/iaas/">
+        <div class="card">
           <div class="card-top">
-            <strong>${d.projectName}</strong>
+            <strong>${esc(d.projectName)}</strong>
             <span class="badge">/iaas/</span>
           </div>
-          <div class="sub">${d.tagline}</div>
+          <div class="sub">${esc(d.tagline)}</div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
           <div class="sub"><strong>${pct}%</strong> overall · ${done}/${all.length} features done · ${all.length - done} remaining</div>
-        </a>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <a class="btn" href="/iaas/">Roadmap Dashboard →</a>
+            <a class="btn" href="/iaas/mindmap.html">🧠 Complete Mind Map →</a>
+          </div>
+        </div>
       `;
       const btn = document.getElementById('theme-btn');
       function sync() {
