@@ -21,7 +21,7 @@ window.IAAI_ROADMAP = {
       recent: true,
       bullets: [
         '100% complete (13/13 roadmap features shipped)',
-        'Receipt skips dry-run reload (PR #16)',
+        'Reload skips dry-run runs (PR #16)',
         'Tab 1 Live Connectors & Maintainer AWS/GCP IAM Verify',
         'Tabs 2–7 ACL, Heatmap, AI, Tickets, SRE & WCAG AA UI',
       ],
