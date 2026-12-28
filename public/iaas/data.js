@@ -37,7 +37,7 @@ window.IAAI_ROADMAP = {
       recent: true,
       bullets: [
         '100% complete (17/17) — PostgreSQL 16 RLS hot index (P2-4)',
-        'Admin runs keep URI; scoped scan/runs hide it (PR #36)',
+        'Admin runs URI coverage tests (PR #36)',
         'Pure-Go OIDC/SAML IdP (P7-2) & SCIM 2.0 + WS 4001 (P7-3)',
         'Live GitHub/Slack PKCE OAuth & Cloud IAM Verify (P1-3)',
       ],
@@ -120,7 +120,7 @@ window.IAAI_ROADMAP = {
         { id: 'P2-1', name: 'Native Go AWS Scanner (aws-sdk-go-v2) Filtered by TenantScope', repo: 'maintainer', status: 'done', recent: true, note: 'Shipped in Maintainer PR #5 (3e147ff) — live aws-sdk-go-v2 scanner, TenantScope filtering, ExternalID fail-closed assume-role & IAAI_SCANNER_MODE=seed|live|auto.' },
         { id: 'P2-2', name: 'Native Go GCP & Kubernetes Scanner (GCP Go SDK + client-go)', repo: 'maintainer', status: 'done', recent: true, note: 'Shipped in Maintainer PR #5 (3e147ff) — live GCP Go SDK & client-go scanners with TenantScope filtering.' },
         { id: 'P2-3', name: 'Sharded, Content-Addressed S3/GCS State-File Engine & Drift Detector', repo: 'maintainer', status: 'done', note: 'Shipped in Maintainer PR #1 (internal/state/store.go) — atomic RMW, SHA-256 shards, drift detection.' },
-        { id: 'P2-4', name: 'Hot PostgreSQL Asset Index & Discovery Sync Orchestrator', repo: 'brain', status: 'done', recent: true, note: 'Shipped in Brain PR #24 (7ab7618) and hardened in PR #27 (3fa2b7a), PR #29 (7968fdd), PR #33 (826fe42), and PR #36 (e0ae372) — PostgreSQL 16 FORCE RLS hot asset index, GET /api/discovery/runs, unknown-env coercion, scoped scan/WS/run URI redaction, and admin runs URI coverage.' },
+        { id: 'P2-4', name: 'Hot PostgreSQL Asset Index & Discovery Sync Orchestrator', repo: 'brain', status: 'done', recent: true, note: 'Shipped in Brain PR #24 (7ab7618), hardened in PR #27 (3fa2b7a), PR #29 (7968fdd), and PR #33 (826fe42), and covered in PR #36 (e0ae372) — PostgreSQL 16 FORCE RLS hot asset index, GET /api/discovery/runs, unknown-env coercion, scoped scan/WS/run URI, duration, and completedAt redaction, plus admin runs URI test coverage.' },
         { id: 'P2-5', name: 'Live Scoped Infrastructure Inventory & Drift Explorer View', repo: 'ui', status: 'done', recent: true, note: 'Shipped in UI PR #5, completed in UI PR #10 (4e43967), refined in UI PR #11 (d389057), labeled in UI PR #12 (fa5511d), closed for scan URI hiding in UI PR #13 (ca008b3), and aligned scoped receipt counts in UI PR #14 (d067f32) — RLS badge, scanner adapters, sync-run history, scoped URI/duration hiding, caller scan-receipt counts & screen-reader dash labels.' },
         { id: 'P2-6', name: '`iaai scan`, `iaai state list` & `iaai drift` CLI Commands', repo: 'cli', status: 'done', note: 'Shipped in CLI PR #2 (1844bb8) and extended through CLI PR #9 (0deee35) — live 4-repo E2E, state list storage metadata, scoped runs dashes, and viewer cli_terminal mock denials including auth and SRE mocks.' },
       ],
