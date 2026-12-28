@@ -5,7 +5,7 @@ window.IAAI_ROADMAP = {
   frontierBanner: {
     badge: '9/9 PHASES DONE · 100%',
     headline: 'All 9 phases are 100% done! 46/46 features shipped across all 4 repos.',
-    detail: 'Merged Brain Phase 2 PR #24 (7ab7618), scoped completedAt redaction PR #29 (7968fdd), Maintainer PR #5 (3e147ff), UI PR #11 (d389057) & CLI PR #7 (74482ff). Phases 0–8 are 100% complete (46/46 done, 0 active, 0 queued). Phase 2 shipped PostgreSQL 16 RLS hot asset index (P2-4), live AWS/GCP/K8s SDK scanners (P2-1, P2-2), CLI scan/health/runs parity, and scoped sync-run duration hiding.',
+    detail: 'Merged Brain Phase 2 PR #24 (7ab7618), scoped completedAt redaction PR #29 (7968fdd), Maintainer PR #5 (3e147ff), UI PR #11 (d389057) & CLI PR #9 (0deee35). Phases 0–8 are 100% complete (46/46 done, 0 active, 0 queued). Phase 2 shipped PostgreSQL 16 RLS hot asset index (P2-4), live AWS/GCP/K8s SDK scanners (P2-1, P2-2), CLI scan/health/runs parity, scoped sync-run duration/completedAt hiding, and CLI mock auth/surface alignment.',
     focusPhaseId: 'phase-2',
     focusFeatureId: 'P2-4',
   },
@@ -49,13 +49,13 @@ window.IAAI_ROADMAP = {
       url: 'https://github.com/HamzaMirza/Infrastructure-as-Ai-cli',
       stack: 'Go 1.24 · OIDC PKCE · WebSocket TUI',
       color: '#10b981',
-      latest: 'PR #7 merged (74482ff)',
+      latest: 'PR #9 merged (0deee35)',
       recent: true,
       bullets: [
         '100% complete (6/6 roadmap features, zero external deps)',
         'Phase 2 parity: health storage, state list metadata, scoped runs dashes, viewer CLI surface mock',
         'OIDC PKCE + 0600 session + ACL & Approval commands',
-        'iaai sre report|incidents|tail + SCIM WS 4001 exit 3',
+        'iaai sre report|incidents|tail + mock auth/surface alignment (PR #8, PR #9)',
       ],
     },
     {
@@ -122,7 +122,7 @@ window.IAAI_ROADMAP = {
         { id: 'P2-3', name: 'Sharded, Content-Addressed S3/GCS State-File Engine & Drift Detector', repo: 'maintainer', status: 'done', note: 'Shipped in Maintainer PR #1 (internal/state/store.go) — atomic RMW, SHA-256 shards, drift detection.' },
         { id: 'P2-4', name: 'Hot PostgreSQL Asset Index & Discovery Sync Orchestrator', repo: 'brain', status: 'done', recent: true, note: 'Shipped in Brain PR #24 (7ab7618) and hardened in PR #27 (3fa2b7a) and PR #29 (7968fdd) — PostgreSQL 16 FORCE RLS hot asset index, GET /api/discovery/runs, unknown-env coercion & scoped WS/run/duration/completedAt redaction.' },
         { id: 'P2-5', name: 'Live Scoped Infrastructure Inventory & Drift Explorer View', repo: 'ui', status: 'done', recent: true, note: 'Shipped in UI PR #5, completed in UI PR #10 (4e43967), and refined in UI PR #11 (d389057) — RLS badge, scanner adapters, sync-run history, scoped count/URI/duration hiding & reload receipt hydration.' },
-        { id: 'P2-6', name: '`iaai scan`, `iaai state list` & `iaai drift` CLI Commands', repo: 'cli', status: 'done', note: 'Shipped in CLI PR #2 (1844bb8) and extended through CLI PR #7 (74482ff) — live 4-repo E2E, state list storage metadata, scoped runs dashes, and viewer cli_terminal mock denials.' },
+        { id: 'P2-6', name: '`iaai scan`, `iaai state list` & `iaai drift` CLI Commands', repo: 'cli', status: 'done', note: 'Shipped in CLI PR #2 (1844bb8) and extended through CLI PR #9 (0deee35) — live 4-repo E2E, state list storage metadata, scoped runs dashes, and viewer cli_terminal mock denials including auth and SRE mocks.' },
       ],
     },
     {
@@ -200,7 +200,7 @@ window.IAAI_ROADMAP = {
         { id: 'P8-1', name: 'Autonomous SRE Health Reports & Post-Mortem Orchestrator', repo: 'brain', status: 'done', note: 'Shipped in Brain PR #19 (4798310) — 6 scoped /api/sre/* routes, PR-reviewed full-mode pre-auth policy, Markdown post-mortems, 14-field Maintainer RPC, $0.05/$0.10 Live vs $0 Sandbox metering & cross-cloud WS isolation.' },
         { id: 'P8-2', name: 'Pre-Authorized Incident Remediation (DB Failover, Pod/VM Restart in Full Mode)', repo: 'maintainer', status: 'done', note: 'Shipped in Maintainer PR #3 (0eccb32) — POST /v1/remediate strictly full-mode only, 4 runbooks, 14-field Ed25519 ActionDigest, SHA-256 pre-change snapshots, canonical RollbackPlan & auto-rollback.' },
         { id: 'P8-3', name: 'Live Incident Room & SRE Reports UI', repo: 'ui', status: 'done', note: 'Shipped in UI PR #8 (ca05929) — Web GUI reaches 100% (13/13)! Tab 7 SreIncidentRoomPanel, Pre-Auth HUD, safe <pre> Post-Mortem Viewer, expanded Dry-Run Rollback Preview, Reopen Incident & Split Terminal iaai sre parity.' },
-        { id: 'P8-4', name: '`iaai sre report|incidents|tail` Live TUI & CLI Commands', repo: 'cli', status: 'done', note: 'Shipped in CLI PR #3 (d9dbdcf) — Desktop CLI reaches 100% (6/6)! Pure-Go zero-dep RFC 6455 WebSocket client for /api/events/ws live tail (4001 ACL revocation), report & incident runbook CLI (42/42 tests).' },
+        { id: 'P8-4', name: '`iaai sre report|incidents|tail` Live TUI & CLI Commands', repo: 'cli', status: 'done', note: 'Shipped in CLI PR #3 (d9dbdcf) and aligned in CLI PR #9 (0deee35) — Desktop CLI reaches 100% (6/6)! Pure-Go zero-dep RFC 6455 WebSocket client for /api/events/ws live tail (4001 ACL revocation), report & incident runbook CLI, and SRE mock auth plus viewer CLI surface denials.' },
       ],
     },
   ],
