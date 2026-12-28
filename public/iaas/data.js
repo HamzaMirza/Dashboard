@@ -5,7 +5,7 @@ window.IAAI_ROADMAP = {
   frontierBanner: {
     badge: '9/9 PHASES DONE · 100%',
     headline: 'All 9 phases are 100% done! 46/46 features shipped across all 4 repos.',
-    detail: 'Merged Brain PR #24 (7ab7618), Maintainer PR #5 (3e147ff) & UI PR #10 (4e43967). Phases 0–8 are 100% complete (46/46 done, 0 active, 0 queued). Phase 2 shipped PostgreSQL 16 RLS hot asset index (P2-4) and live AWS/GCP/K8s SDK scanners (P2-1, P2-2).',
+    detail: 'Merged Brain Phase 2 PR #24 (7ab7618) and mind map PR #25 (c9cc30b), Maintainer PR #5 (3e147ff), UI PR #10 (4e43967) & CLI PR #4 (96ef8f2). Phases 0–8 are 100% complete (46/46 done, 0 active, 0 queued). Phase 2 shipped PostgreSQL 16 RLS hot asset index (P2-4), live AWS/GCP/K8s SDK scanners (P2-1, P2-2), and CLI scan/health/runs contract parity.',
     focusPhaseId: 'phase-2',
     focusFeatureId: 'P2-4',
   },
@@ -33,7 +33,7 @@ window.IAAI_ROADMAP = {
       url: 'https://github.com/HamzaMirza/Infrastructure-as-Ai',
       stack: 'Go 1.24 · PostgreSQL 16 RLS · Gemini GenAI',
       color: '#8b5cf6',
-      latest: 'PR #24 merged (7ab7618)',
+      latest: 'PR #25 merged (c9cc30b)',
       recent: true,
       bullets: [
         '100% complete (17/17) — PostgreSQL 16 RLS hot index (P2-4)',
@@ -49,11 +49,12 @@ window.IAAI_ROADMAP = {
       url: 'https://github.com/HamzaMirza/Infrastructure-as-Ai-cli',
       stack: 'Go 1.24 · OIDC PKCE · WebSocket TUI',
       color: '#10b981',
-      latest: 'PR #3 merged (d9dbdcf)',
+      latest: 'PR #4 merged (96ef8f2)',
+      recent: true,
       bullets: [
         '100% complete (6/6 roadmap features, zero external deps)',
+        'Phase 2 parity: health storage, scan adapters, iaai runs',
         'OIDC PKCE + 0600 session + ACL & Approval commands',
-        'scan, state list, drift, execute, rollback workflows',
         'iaai sre report|incidents|tail + SCIM WS 4001 exit 3',
       ],
     },
