@@ -1,13 +1,13 @@
 window.IAAI_ROADMAP = {
   projectName: 'Infrastructure-as-AI (IaAI)',
   tagline: 'Autonomous DevOps, SRE & Native Go IaC SaaS (Zero External IaC Tools)',
-  lastUpdated: '2027-01-01',
+  lastUpdated: '2027-01-02',
   frontierBanner: {
-    badge: 'v1.2 DONE · 100% (52/52)',
-    headline: 'Phases 0–8 + v1.1 + v1.2 Enterprise UX are 100% done! 52/52 features shipped across all 4 repos.',
-    detail: 'Shipped v1.2 Enterprise Homepage, Vertical Workspace UX & Organization Join-Request Flow (Brain PR #44 bd5747c + UI PR #18 771c013) on top of Phases 0–8 and v1.1 Production Hardening (Brain PR #41 5bcf341, PR #42 7e657b6; Maintainer PR #6 19ee219, PR #7 be39058, PR #8 909a5bd; CLI PR #9 0deee35). 52/52 done, 0 active, 0 queued.',
-    focusPhaseId: 'phase-v1-2',
-    focusFeatureId: 'V12-2',
+    badge: 'v1.3 DONE · 100% (53/53)',
+    headline: 'Phases 0–8 + v1.1 + v1.2 + v1.3 Postgres-Only Persistence are 100% done! 53/53 features shipped across all 4 repos.',
+    detail: 'Shipped v1.3 Mandatory PostgreSQL 16+ RLS Persistence & Removal of In-Memory Runtime Mode (Brain PR #46 27b70d8 — Migration 0004 across orgs, custom domains, rules & SCIM groups, fail-closed IAAI_DATABASE_URL startup & storetest isolation) on top of v1.2 Enterprise UX (Brain PR #44 bd5747c + UI PR #18 771c013), v1.1 Production Hardening (Brain PR #41 5bcf341, PR #42 7e657b6; Maintainer PR #6 19ee219, PR #7 be39058, PR #8 909a5bd; CLI PR #9 0deee35) and Phases 0–8. 53/53 done, 0 active, 0 queued.',
+    focusPhaseId: 'phase-v1-3',
+    focusFeatureId: 'V13-1',
   },
   repositories: [
     {
@@ -33,12 +33,12 @@ window.IAAI_ROADMAP = {
       url: 'https://github.com/HamzaMirza/Infrastructure-as-Ai',
       stack: 'Go 1.24 · PostgreSQL 16 RLS · Gemini GenAI',
       color: '#8b5cf6',
-      latest: 'PR #44 merged (bd5747c)',
+      latest: 'PR #46 merged (27b70d8)',
       recent: true,
       bullets: [
-        '100% complete (20/20) — Core + v1.1/v1.2',
+        '100% complete (21/21) — Core + v1.1–v1.3',
+        'Mandatory PG16+ RLS & zero in-memory (PR #46)',
         'Registration, Org Hub & Join Queue (PR #44)',
-        'Full PG16 RLS control plane (PR #41)',
         'BYOC TLS 1.3 mTLS + CNAME quarantine (PR #42)',
       ],
     },
@@ -225,6 +225,16 @@ window.IAAI_ROADMAP = {
       features: [
         { id: 'V12-1', name: 'Self-Service Registration, Zero-Privilege Org Hub & Admin Join-Request APIs', repo: 'brain', status: 'done', recent: true, note: 'Shipped in Brain PR #44 (bd5747c) — POST /api/auth/register, GET /api/org/membership, POST/GET /api/org/join-requests, MFA+RBAC POST .../decide with persisted AclBinding & anti-hijack isolated POST /api/org/install.' },
         { id: 'V12-2', name: 'Public Enterprise Homepage, Vertical Left Sidebar & Organization Hub UI', repo: 'ui', status: 'done', recent: true, note: 'Shipped in UI PR #18 (771c013) — HomePage, single-column vertical Login/Sign-Up, post-login OrganizationHub, 8-section vertical sidebar + DashboardOverview, Admin Join Requests queue & 0 third-party product mentions.' },
+      ],
+    },
+    {
+      id: 'phase-v1-3',
+      short: 'v1.3',
+      title: 'v1.3 — Mandatory PostgreSQL 16+ RLS Persistence (Zero In-Memory Runtime)',
+      side: 'right',
+      summary: '100% complete (1/1 track)! Removed production in-memory runtime fallback (fail-closed IAAI_DATABASE_URL + test-only storetest isolation) and persisted 100% of remaining Brain components under PostgreSQL FORCE RLS via Migration 0004.',
+      features: [
+        { id: 'V13-1', name: 'Mandatory PostgreSQL 16+ RLS Persistence & Removal of In-Memory Runtime Mode', repo: 'brain', status: 'done', recent: true, note: 'Shipped in Brain PR #46 (27b70d8) — Migration 0004 (FORCE RLS on org_join_requests, org_installations, custom_domains, tenant_rules, scim_groups, scim_tokens & acl_subjects org columns), fail-closed IAAI_DATABASE_URL startup, storetest isolation, lock-free multi-step write-through compensation & live PostgreSQL 18.7 restart tests.' },
       ],
     },
   ],
